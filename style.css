@@ -224,4 +224,35 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .hbtn{white-space:nowrap}
 .hbtn.off{opacity:.6}
 @media (max-width:520px){.hbtn{padding:4px 7px}}
-#btnVoice{display:none}
+
+/* ── 長輩友善：字級與放大 ── */
+html[data-fz="1"] .text{font-size:clamp(20px,4.8cqh,34px)}
+html[data-fz="2"] .text{font-size:clamp(24px,5.8cqh,40px)}
+html[data-fz="1"] .opt{font-size:clamp(20px,4.6cqh,30px)}html[data-fz="1"] #chList{width:min(100%,1000px)}
+html[data-fz="2"] .opt{font-size:clamp(24px,5.6cqh,38px);padding:1.4cqh 18px}html[data-fz="2"] #chList{width:min(100%,1150px);gap:1.2cqh}
+html[data-fz="1"] .ch-q{font-size:clamp(22px,5cqh,34px)}
+html[data-fz="2"] .ch-q{font-size:clamp(26px,6cqh,40px)}
+html[data-fz="1"] .fb-body,html[data-fz="1"] .kcard #kcBody{font-size:21px}
+html[data-fz="2"] .fb-body,html[data-fz="2"] .kcard #kcBody{font-size:25px}
+html[data-fz="1"] .kcard table,html[data-fz="1"] .fb-body table,html[data-fz="1"] .ck{font-size:19px}
+html[data-fz="2"] .kcard table,html[data-fz="2"] .fb-body table,html[data-fz="2"] .ck{font-size:23px}
+html[data-fz="1"] .kcard .law,html[data-fz="1"] .fb-law{font-size:17px}
+html[data-fz="2"] .kcard .law,html[data-fz="2"] .fb-law{font-size:20px}
+html[data-fz="1"] .sheet h3{font-size:32px}
+html[data-fz="2"] .sheet h3{font-size:36px}
+html[data-fz="1"] .phone-body{font-size:20px}
+html[data-fz="2"] .phone-body{font-size:24px}
+.zoomable p,.zoomable li,.zoomable tr,.zoomable h5,.zoomable .law,.zoomable .box,.zoomable .ck{cursor:zoom-in}
+.zoomable p:hover,.zoomable li:hover,.zoomable tr:hover,.zoomable h5:hover,.zoomable .law:hover,.zoomable .box:hover{background:rgba(42,82,140,.08);border-radius:4px}
+#zoomOv{position:fixed;inset:0;z-index:9999;background:rgba(20,18,15,.78);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+#zoomOv.on{display:flex}
+#zoomOv .zin{background:#fffaf0;border-radius:10px;max-width:min(1200px,92vw);max-height:90vh;overflow:auto;padding:4vh 4vw;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#zoomOv .zbody{font-family:var(--serif);font-size:clamp(28px,4.6vw,52px);line-height:1.6;color:#2a2520}
+#zoomOv .zbody h5,#zoomOv .zbody h3{font-size:1em;color:var(--blue);margin:0 0 .3em}
+#zoomOv .zbody ul,#zoomOv .zbody ol{margin-left:1.2em}
+#zoomOv .zbody table{border-collapse:collapse;width:100%}
+#zoomOv .zbody td,#zoomOv .zbody th{border:1px solid #d8cdb8;padding:.3em .5em;text-align:left;vertical-align:top}
+#zoomOv .zbody .ozoom,#zoomOv .zbody .ck input{display:none}
+#zoomOv .zhint{margin-top:2vh;text-align:center;color:#8a7f70;font-size:18px}
+.dzoom{position:absolute;top:10px;right:14px;font-size:14px;font-weight:700;padding:5px 12px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;cursor:zoom-in;z-index:3}
+.ozoom{margin-left:auto;flex:none;align-self:center;font-size:13px;font-weight:700;padding:4px 10px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:zoom-in}
