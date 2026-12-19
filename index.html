@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>窗口前的那一句｜藥師溝通互動故事</title>
+<meta name="claude:search" content="一款繁體中文的互動故事遊戲，玩法像視覺小說：玩家替醫院藥師小安做選擇，面對生氣的家屬、聽力不好的阿嬤、不想吃藥的病人、忙碌的醫師與新進藥師。每次選擇後會出現專業建議卡，涵蓋 NURSE、高齡溝通、回示教、動機式晤談、SBAR、CUS、非暴力溝通、失智溝通、設界線、一分鐘教學法與電話衛教。水彩繪本風插畫、米白紙質感介面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 首頁 -->
+  <section id="home" class="screen on">
+    <div class="home-bg" id="homeBg"></div>
+    <div class="home-shade"></div>
+    <div class="home-box">
+      <p class="kicker">藥師溝通・互動故事</p>
+      <h1>窗口前的<br>那一句</h1>
+      <p class="sub">把話說到病人、家屬和團隊心裡</p>
+      <p class="lead">你是藥師小安。一個忙碌的星期一上午，生氣的家屬、聽不清楚的阿嬤、忙著看診的醫師，你會怎麼說？<br>每個選擇之後，都有一張專業建議。</p>
+      <div class="home-btns">
+        <button class="btn primary" id="btnStart">開始故事</button>
+        <button class="btn" id="btnContinue" hidden>接著上次</button>
+        <button class="btn" data-open="sides">支線故事</button>
+        <button class="btn" data-open="know">知識補給站</button>
+        <button class="btn ghost" data-open="guide">給帶領者</button>
+      </div>
+      <p class="note">故事人物與情節為虛構，藥物情節為教學示意，實際判斷請依仿單與院內規範。<br>線上課：講師分享畫面，學員在聊天室打 A、B、C。</p>
+    </div>
+  </section>
+
+  <!-- 遊戲舞台 -->
+  <section id="game" class="screen">
+    <div class="stage" id="stage">
+      <div class="bg" id="bgA"></div>
+      <div class="bg" id="bgB"></div>
+      <div class="vignette"></div>
+      <img id="chara" class="chara" alt="">
+      <div class="flash" id="flash"></div>
+
+      <header class="hud">
+        <div class="hud-l">
+          <span class="chap" id="chapLabel"></span>
+          <div class="weight" title="溝通的阻力">
+            <span>溝通的阻力</span>
+            <i><b id="weightBar"></b></i>
+          </div>
+        </div>
+        <div class="hud-r">
+          <button class="hbtn" id="btnVoice">有聲</button>
+          <button class="hbtn" id="btnLog">回顧</button>
+          <button class="hbtn" id="btnKnow">知識卡 <em id="knowCount">0</em></button>
+          <button class="hbtn" id="btnMenu">選單</button>
+        </div>
+      </header>
+
+      <div class="titlecard" id="titlecard"><div><small id="tcNo"></small><strong id="tcName"></strong></div></div>
+
+      <div class="phone" id="phone"><div class="phone-in"><div class="phone-head" id="phoneHead"></div><div class="phone-body" id="phoneBody"></div><button class="btn small" id="phoneOk">放下手機</button></div></div>
+
+      <div class="choices" id="choices"><p class="ch-q" id="chQ"></p><div id="chList"></div></div>
+
+      <div class="dialog" id="dialog">
+        <img class="face" id="face" alt="">
+        <div class="dlg-main">
+          <div class="name" id="dName"></div>
+          <p class="text" id="dText"></p>
+        </div>
+        <span class="next" id="dNext">▼</span>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </section>
+
+  <!-- 浮層 -->
+  <div class="overlay" id="ovFeedback"><div class="sheet fb" id="fbSheet">
+    <div class="stamp" id="fbStamp"></div>
+    <p class="fb-pick" id="fbPick"></p>
+    <h3 id="fbTitle"></h3>
+    <div class="fb-body" id="fbBody"></div>
+    <p class="fb-law" id="fbLaw"></p>
+    <button class="btn primary" id="fbOk">繼續故事</button>
+  </div></div>
+
+  <div class="overlay" id="ovCheck"><div class="sheet"><h3 id="ckTitle"></h3><p class="muted" id="ckHint"></p><div id="ckList" class="cklist"></div><div id="ckResult" class="ckresult"></div><button class="btn primary" id="ckOk">選好了</button></div></div>
+
+  <div class="overlay" id="ovLog"><div class="sheet"><h3>對話回顧</h3><div id="logList" class="loglist"></div><button class="btn" data-close>關閉</button></div></div>
+
+  <div class="overlay" id="ovMenu"><div class="sheet narrow"><h3>選單</h3>
+    <button class="btn wide" data-close>回到故事</button>
+    <button class="btn wide" id="mKnow">知識補給站</button>
+    <button class="btn wide" id="mRestart">這一段重新開始</button>
+    <button class="btn wide" id="mHome">回首頁（進度會保留）</button>
+    <p class="muted center">愛迪樂・鍾孟修 職能治療師</p>
+  </div></div>
+
+  <div class="overlay" id="ovEnd"><div class="sheet"><p class="kicker" id="endKicker"></p><h3 id="endTitle"></h3><div id="endBody"></div>
+    <div class="row"><button class="btn primary" id="endNext"></button><button class="btn" id="endKnow">知識補給站</button><button class="btn" id="endHome">回首頁</button></div>
+  </div></div>
+
+  <!-- 支線選單 -->
+  <section id="sides" class="screen page">
+    <div class="page-in">
+      <button class="back" data-home>← 回首頁</button>
+      <p class="kicker">故事支線</p>
+      <h2>同一件事，還有別的樣子</h2>
+      <p class="muted">主線之外，四種常見的困難情境，各約 3–5 分鐘。建議先玩完主線。</p>
+      <div class="side-grid" id="sideGrid"></div>
+    </div>
+  </section>
+
+  <!-- 知識補給站 -->
+  <section id="know" class="screen page">
+    <div class="page-in">
+      <button class="back" data-home>← 回首頁</button><button class="back" id="knowBackGame" hidden>← 回到故事</button>
+      <p class="kicker">知識補給站</p>
+      <h2>故事沒講完的，這裡補齊</h2>
+      <p class="muted">共 <span id="kTotal"></span> 張。標有「故事中遇過」的，是你在遊戲裡解鎖的卡。全部都可以直接看。</p>
+      <div class="know-grid" id="knowGrid"></div>
+      <div class="src" id="srcBox"></div>
+    </div>
+  </section>
+
+  <!-- 給帶領者 -->
+  <section id="guide" class="screen page">
+    <div class="page-in">
+      <button class="back" data-home>← 回首頁</button>
+      <p class="kicker">給帶領者</p>
+      <h2>線上課、在職訓練怎麼用</h2>
+      <div id="guideBody"></div>
+    </div>
+  </section>
+
+  <div class="overlay" id="ovCard"><div class="sheet kcard"><p class="kicker" id="kcNo"></p><h3 id="kcTitle"></h3><div id="kcBody"></div><button class="btn" data-close>關閉</button></div></div>
+</div>
+
+<script src="story.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
