@@ -234,14 +234,14 @@ $('ckOk').onclick = () => {
 function showEnd(id){
   const e = ENDS[id]; S.ended = true;
   if (!store.done.includes(id)) store.done.push(id);
-  if (id === 'main') ['k6','k7','k11'].forEach(unlock);
+  if (id === 'main') ['k11','k12'].forEach(unlock);
   persist();
   $('dialog').classList.add('hide');
   $('endKicker').textContent = e.kicker; $('endTitle').textContent = e.title;
   const good = S.picks.filter(p => p.lv === 'good').length;
   let h = e.text + '<p><b>你的選擇回顧</b></p><ul class="endlist">';
   S.picks.forEach(p => h += `<li><i class="${p.lv}">${LV[p.lv]}</i><span>${esc(p.t)}</span></li>`);
-  h += `</ul><p class="muted">不管當下怎麼反應，都不是當事人的錯。重點是事後有人接住——那是機構和同事的責任。已解鎖知識卡 ${store.seen.length} / ${CARDS.length} 張。</p>`;
+  h += `</ul><p class="muted">選錯不要緊，溝通是可以練的。挑一句今天最想帶走的話，下次在窗口試一次。已解鎖知識卡 ${store.seen.length} / ${CARDS.length} 張。</p>`;
   $('endBody').innerHTML = h;
   $('endNext').textContent = e.next[0];
   $('endNext').onclick = () => { ov('ovEnd', false); screen(e.next[1]); };
